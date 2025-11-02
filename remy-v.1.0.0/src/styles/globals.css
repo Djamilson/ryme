@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+/* ==========================
+   🧱 BASE / RESET CORRETO
+========================== */
+@layer base {
+  * {
+    box-sizing: border-box;
+    letter-spacing: -0.75px;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* ==========================
+   🎨 VARIÁVEIS GLOBAIS
+========================== */
+:root {
+   /* Borda suave no estilo Lovable.dev */
+  --border: #f0f0f0;
+  --background: #ffffff;
+  --foreground: #171717;
+
+  --primary: #666666;
+  --secondary: #666666;
+  --orangermy: #e9a42e;
+
+  --accent: #ed1d24;
+  --accent-DEFAULT: #ed1d24;
+  --accent-hover: #dd242a;
+  --accent-secondary: #f15383;
+
+  --success: #1a7f64;
+  --success-DEFAULT: #1a7f64;
+  --success-hover: #2abf8e;
+  --success-25: #f6fef9;
+  --success-50: #ecfdf3;
+  --success-100: #d1fadf;
+  --success-600: #039855;
+  --success-700: #027a48;
+  --success-900: #054f31;
+
+  --blue-25: #f5faff;
+  --blue-100: #d1e9ff;
+  --blue-500: #2e90fa;
+  --blue-600: #1570ef;
+  --blue-700: #175cd3;
+  --blue-900: #194185;
+
+  --pink-25: #fef6fb;
+  --pink-100: #fce7f6;
+  --pink-500: #ee46bc;
+  --pink-600: #dd2590;
+  --pink-700: #c11574;
+  --pink-900: #851651;
+
+  --body: #dedede;
+
+  /* Google Colors */
+  --google-text-gray: #3c4043;
+  --google-button-blue: #1a73e8;
+  --google-button-blue-hover: #5195ee;
+  --google-button-dark: #202124;
+  --google-button-dark-hover: #555658;
+  --google-button-border-light: #dadce0;
+  --google-logo-blue: #4285f4;
+  --google-logo-green: #34a853;
+  --google-logo-yellow: #fbbc05;
+  --google-logo-red: #ea4335;
+}
+
+
+/* ==========================
+   🧩 CONFIGURAÇÃO DE TEMA (TAILWIND 4.1)
+========================== */
+@theme inline {
+--color-border: var(--border);
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-orangermy: var(--orangermy);
+
+  --color-accent: var(--accent);
+  --color-accent-DEFAULT: var(--accent-DEFAULT);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-secondary: var(--accent-secondary);
+
+  --color-success: var(--success);
+  --color-success-DEFAULT: var(--success-DEFAULT);
+  --color-success-hover: var(--success-hover);
+  --color-success-25: var(--success-25);
+  --color-success-50: var(--success-50);
+  --color-success-100: var(--success-100);
+  --color-success-600: var(--success-600);
+  --color-success-700: var(--success-700);
+  --color-success-900: var(--success-900);
+
+  --color-blue-25: var(--blue-25);
+  --color-blue-100: var(--blue-100);
+  --color-blue-500: var(--blue-500);
+  --color-blue-600: var(--blue-600);
+  --color-blue-700: var(--blue-700);
+  --color-blue-900: var(--blue-900);
+
+  --color-pink-25: var(--pink-25);
+  --color-pink-100: var(--pink-100);
+  --color-pink-500: var(--pink-500);
+  --color-pink-600: var(--pink-600);
+  --color-pink-700: var(--pink-700);
+  --color-pink-900: var(--pink-900);
+
+  --color-body: var(--body);
+
+  --color-google-text-gray: var(--google-text-gray);
+  --color-google-button-blue: var(--google-button-blue);
+  --color-google-button-blue-hover: var(--google-button-blue-hover);
+  --color-google-button-dark: var(--google-button-dark);
+  --color-google-button-dark-hover: var(--google-button-dark-hover);
+  --color-google-button-border-light: var(--google-button-border-light);
+  --color-google-logo-blue: var(--google-logo-blue);
+  --color-google-logo-green: var(--google-logo-green);
+  --color-google-logo-yellow: var(--google-logo-yellow);
+  --color-google-logo-red: var(--google-logo-red);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Breakpoints */
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 976px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}
+
+/* ==========================
+   ✨ FONTES
+========================== */
+@font-face {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  src: url("https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap");
+}
+
+/* ==========================
+   🧱 BASE DO BODY
+========================== */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  height: 100%;
+  text-rendering: optimizeLegibility;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================
+   🧱 UTILITÁRIOS CUSTOMIZADOS
+========================== */
+@layer utilities {
+  .shadow-custom {
+    box-shadow: 0px 4px 0px rgba(54, 23, 45, 0.05);
+  }
+
+  .ql-container {
+    @apply h-[40px] p-0 m-0;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+}
+
+/* ==========================
+   🗺️ LEAFLET FIX
+========================== */
+.leaflet-bottom,
+.leaflet-control,
+.leaflet-pane,
+.leaflet-top {
+  z-index: 0 !important;
+}
+
+/* ==========================
+   📅 REACT DATE RANGE PICKER
+========================== */
+.rdrMonth,
+.rdrCalendarWrapper {
+  width: 100% !important;
+  font-size: 16px !important;
+}
+
+/* ==========================
+   📄 MARKDOWN
+========================== */
+.markdown ul {
+  list-style-type: disc;
+  margin: 20px 0;
+  padding-left: 20px;
+}
+
+.markdown ul li {
+  margin: 10px 0;
+}
+
+/* ==========================
+   🎠 REACT CAROUSEL
+========================== */
+.react-multiple-carousel__arrow {
+  background: #ed1d24 !important;
+}
+
+.react-multiple-carousel__arrow--left {
+  left: calc(-3% + 1px);
+}
+
+.react-multiple-carousel__arrow--right {
+  right: calc(-3% + 1px);
+}
+
+/* ==========================
+   ⏳ LOADING BAR
+========================== */
+.load-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: #fdba2c;
+}
+
+.bar {
+  position: absolute;
+  left: 50%;
+  height: 100%;
+  width: 0;
+}
+
+.bar:nth-child(1) {
+  background-color: #da4733;
+  animation: loading 3s linear infinite;
+}
+
+.bar:nth-child(2) {
+  background-color: #3b78e7;
+  animation: loading 3s linear 1s infinite;
+}
+
+.bar:nth-child(3) {
+  background-color: #fdba2c;
+  animation: loading 3s linear 2s infinite;
+}
+
+/* ==========================
+   ✨ ANIMAÇÕES DE FADE
+========================== */
+.fade-enter-active {
+  opacity: 1;
+  transition: opacity 300ms;
+}
+
+.fade-exit {
+  opacity: 1;
+}
+
+.fade-exit-active {
+  opacity: 0;
+  transition: opacity 300ms;
+}

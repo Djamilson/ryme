@@ -1,0 +1,85 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+nginx-for-nodes-main/api/node_modules
+nginx-for-nodes-main/api/.pnp
+nginx-for-nodes-main/api/.pnp.js
+
+# testing
+nginx-for-nodes-main/api//coverage
+
+# next.js
+nginx-for-nodes-main/api//.next/
+nginx-for-nodes-main/api//out/
+
+# production
+nginx-for-nodes-main/api//build
+
+# misc
+nginx-for-nodes-main/api/.DS_Store
+nginx-for-nodes-main/api/*.pem
+
+# debug
+nginx-for-nodes-main/api/npm-debug.log*
+nginx-for-nodes-main/api/yarn-debug.log*
+nginx-for-nodes-main/api/yarn-error.log*
+
+# local env files
+nginx-for-nodes-main/api/.env
+nginx-for-nodes-main/api/.env*.local
+nginx-for-nodes-main/api/.env.production
+
+# vercel
+nginx-for-nodes-main/api/.vercel
+
+# typescript
+nginx-for-nodes-main/api/*.tsbuildinfo
+nginx-for-nodes-main/api/next-env.d.ts
+
+# prisma
+nginx-for-nodes-main/api/prisma/migrations
+
+
+
+
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+remy-v.1.0.0/node_modules
+remy-v.1.0.0/.pnp
+remy-v.1.0.0/.pnp.*
+remy-v.1.0.0/.yarn/*
+remy-v.1.0.0!/.yarn/patches
+remy-v.1.0.0!/.yarn/plugins
+remy-v.1.0.0!/.yarn/releases
+remy-v.1.0.0!/.yarn/versions
+
+# testing
+remy-v.1.0.0/coverage
+
+# next.js
+remy-v.1.0.0/.next/
+remy-v.1.0.0/out/
+
+# production
+remy-v.1.0.0/build
+
+# misc
+remy-v.1.0.0/.DS_Store
+remy-v.1.0.0/*.pem
+
+# debug
+remy-v.1.0.0/npm-debug.log*
+remy-v.1.0.0/yarn-debug.log*
+remy-v.1.0.0/yarn-error.log*
+remy-v.1.0.0/.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+remy-v.1.0.0/.env*
+
+# vercel
+remy-v.1.0.0/.vercel
+
+# typescript
+remy-v.1.0.0/*.tsbuildinfo
+remy-v.1.0.0/next-env.d.ts

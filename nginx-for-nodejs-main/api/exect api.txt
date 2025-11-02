@@ -1,0 +1,6 @@
+
+$ yarn prisma:generate:postgres
+$ yarn prisma:generate:mongodb
+
+$ yarn prisma:migrate:postgres:dev
+$ yarn prisma:migrate:mongodb

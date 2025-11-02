@@ -1,0 +1,17 @@
+{
+    "apps": [
+        {
+            "name"        : "api",
+            "script"      : "dist/shared/infra/http/index.js",
+            "instances"   : 1,
+            "exec_mode"   : "cluster",
+            "watch"       : false,
+            "merge_logs"  : true,
+            "cwd"         : "/app/api/",
+            "env_production" : {
+                "NODE_ENV": "production",
+                "INSTANCE": 1
+            }
+        }
+    ]
+}

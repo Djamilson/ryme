@@ -1,0 +1,57 @@
+#https://github.com/wesleymilan/nginx-for-nodejs
+#https://www.youtube.com/watch?v=Sa74-4ExZ4Q
+
+
+# na pasta raiz para criar a imagem
+$ ./docker/build.sh
+$ docker compose up
+$ docker compose down
+$ docker ps  -a 
+$ docker compose down -v
+$ docker compose up -d
+$ docker logs micro_mongo_db
+$ docker compose logs -f nodejs_nginx
+
+# testa conexão mongoDB
+$ docker run -it --network db-net --rm mongo:4.4 mongo --host micro_mongo_db -u $MONGO_INITDB_ROOT_USERNAME -p $MONGO_INITDB_ROOT_PASSWORD --authenticationDatabase admin
+
+
+#Na sua máquina host local adicione as seguintes linhas ao seu /etc/hosts arquivo para encontrar o aplicativo.
+
+127.0.0.1   www.nodejs.dvp
+
+#para acessar o local host na minhamáquina
+#http://www.nodejs.dvp/myapi/
+
+
+#acessar a imagem do docker que foi criada
+$ docker exec -it 84698aa3b72e bash
+$ ps aux | grep node
+$ netstat -tuln | grep 3336
+$ docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' 58768caa483c  
+
+$ docker exec -it <container_id> curl http://127.0.0.1/myapi/status
+$ docker exec -it nodejs_nginx ls /app/api/dist/shared/infra/http
+$ apk add --no-cache curl
+$ curl -X POST http://www.nodejs.dvp/myapi/sessions/tests -H "Content-Type: application/json" -d '{"email":"djamilson@gmail.com","password":"123456"}'
+
+#base_url_: "http://www.nodejs.dvp/myapi"
+
+#mostrar ip 
+$ docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' micro_shooferta_db
+$ docker network ls
+$ docker network rm <network_name ou network_id>
+$ docker network rm minha_rede
+$ docker network prune
+$ docker network prune -f
+
+##### atenção, para executa nessa ordem  ###
+#                                          # 
+#  $ ./docker/build.sh                     #      
+#  $ docker compose up                     #
+#                                          # 
+### gera certificado ssl                   #
+#                                          #
+#  $ ./docker/generate_certbot.sh  
+   $ sudo ./docker/nginx/generate_certbot.sh -v            #
+############################################

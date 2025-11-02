@@ -1,0 +1,106 @@
+
+#install github.com
+$ sudo apt update
+$ sudo apt install git -y
+
+
+##Oh My Zsh
+
+$ sudo apt update
+
+install fonts
+https://github.com/tonsky/FiraCode/releases
+
+#Defina o Zsh como shell padrão (opcional)
+
+$ chsh -s $(which zsh)
+$ sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+
+Passo 1: Instalar os plugins ausentes
+1. zsh-autosuggestions
+$ git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
+
+2. zsh-syntax-highlighting
+$ git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
+
+3. zsh-completions
+$  git clone https://github.com/zsh-users/zsh-completions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-completions
+
+$  code  ~/.zshrc
+
+##### install nodejs
+$ sudo apt update
+$ sudo apt install -y ca-certificates curl gnupg
+$ sudo mkdir -p /etc/apt/keyrings
+$ curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg
+
+$ NODE_MAJOR=20
+$ echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_$NODE_MAJOR.x nodistro main" | sudo tee /etc/apt/sources.list.d/nodesource.list
+
+$ sudo apt update
+$ sudo apt install -y nodejs
+$ sudo apt install gcc g++ make -y
+
+$ curl -sL https://dl.yarnpkg.com/debian/pubkey.gpg | gpg --dearmor | sudo tee /usr/share/keyrings/yarnkey.gpg >/dev/null
+$ echo "deb [signed-by=/usr/share/keyrings/yarnkey.gpg] https://dl.yarnpkg.com/debian stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
+$ sudo apt update && sudo apt-get install yarn -y
+
+#install docker
+$ sudo apt-get update
+$ sudo apt-get install ca-certificates curl
+$ sudo install -m 0755 -d /etc/apt/keyrings
+$ sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+$ sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+# Add the repository to Apt sources:
+$ echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
+  $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+$ sudo apt-get update
+
+$ sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+#install docker compose
+
+$ sudo usermod -aG docker $USER
+$ groups
+#$ sudo usermod -aG docker djamilson
+#$ newgrp docker
+
+$ sudo chown root:docker /var/run/docker.sock
+$ sudo chmod 660 /var/run/docker.sock
+
+#install dbeaver
+#https://medium.com/@saverio3107/upgrading-dbeaver-on-ubuntu-c560cb0f289c
+$ wget -O - https://dbeaver.io/debs/dbeaver.gpg.key | sudo apt-key add -
+  echo "deb https://dbeaver.io/debs/dbeaver-ce /" | sudo tee /etc/apt/sources.list.d/dbeaver.list
+
+$ sudo apt-get update
+$ sudo apt-get install dbeaver-ce
+
+#insomnia
+# Add to sources
+$ curl -1sLf \
+  'https://packages.konghq.com/public/insomnia/setup.deb.sh' \
+  | sudo -E distro=ubuntu codename=focal bash
+
+# Refresh repository sources and install Insomnia
+
+$ sudo apt-get update
+$ sudo apt-get install insomnia
+
+##instal yarn
+
+$ sudo npm install -g yarn
+$ yarn --version
+
+$ curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | sudo apt-key add -
+ echo "deb https://dl.yarnpkg.com/debian/ stable main" | sudo tee /etc/apt/sources.list.d/yarn.list
+
+$ sudo apt update
+$ sudo apt install yarn
+$ sudo rm /etc/apt/sources.list.d/yarn.list
+
+
+
+

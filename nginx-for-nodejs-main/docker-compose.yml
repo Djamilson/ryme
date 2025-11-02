@@ -1,0 +1,30 @@
+services:
+
+  nginx.docker:
+    container_name: "nodejs_nginx"
+    image: nodejs_nginx
+    user: root
+    working_dir: /app/
+    volumes:
+      - ./:/app/
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw   # Monta o sistema de arquivos como gravável
+      - ./logs:/app/logs               # Monta o diretório de logs para persistência
+    expose:
+      - 3336
+      - 80
+    ports:
+      - 3336:3336
+      - 80:80
+    command: "/./app/docker/nginx/start.sh"
+        
+    environment:
+      - NODE_ENV=production
+      - INSTANCE=1
+    privileged: true                       # Define o modo privilegiado
+    networks:
+      - db-net   
+
+networks:
+  db-net:
+    driver: bridge
+                 # Define o modo privilegiado
